@@ -135,7 +135,7 @@
 
                 <div class="overlay" id="overlay"></div>
 
-                <aside class="drawer" id="drawer">
+                <aside class="drawer" id="drawer" inert>
                     <div class="drawer-links">
                         <a
                             class="drawer-link"
@@ -517,6 +517,22 @@
                     hero.classList.toggle('menu-open', open)
                     burger.setAttribute('aria-expanded', String(open))
                     document.body.style.overflow = open ? 'hidden' : ''
+
+                    if (open) {
+                        drawer.removeAttribute('inert')
+                        var first = drawer.querySelector('a')
+                        if (first) {
+                            first.focus()
+                        }
+                        return
+                    }
+
+                    // hand focus back before going inert, so it never gets
+                    // stranded on a node that is about to be unfocusable
+                    if (drawer.contains(document.activeElement)) {
+                        burger.focus()
+                    }
+                    drawer.setAttribute('inert', '')
                 }
 
                 burger.addEventListener('click', function () {
@@ -556,21 +572,38 @@
 
                             var text = btn.getAttribute('data-copy')
 
+                            // file:// and older browsers have no async
+                            // clipboard, and writeText can reject on a denied
+                            // permission, so this is also the rejection path
+                            function fallbackCopy() {
+                                var scratch = document.createElement('textarea')
+                                scratch.value = text
+                                document.body.appendChild(scratch)
+                                scratch.select()
+
+                                var copied = false
+                                try {
+                                    copied = document.execCommand('copy')
+                                } catch (err) {
+                                    copied = false
+                                }
+
+                                document.body.removeChild(scratch)
+
+                                // only claim success when something was copied
+                                if (copied) {
+                                    done()
+                                }
+                            }
+
                             if (navigator.clipboard) {
                                 navigator.clipboard
                                     .writeText(text)
-                                    .then(done, done)
+                                    .then(done, fallbackCopy)
                                 return
                             }
 
-                            // file:// and older browsers have no async clipboard
-                            var scratch = document.createElement('textarea')
-                            scratch.value = text
-                            document.body.appendChild(scratch)
-                            scratch.select()
-                            document.execCommand('copy')
-                            document.body.removeChild(scratch)
-                            done()
+                            fallbackCopy()
                         })
                     }
                 )
