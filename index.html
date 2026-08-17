@@ -2,18 +2,706 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>CedarJS — Production-ready full-stack framework</title>
         <meta
-            http-equiv="refresh"
-            content="0;url=https://github.com/cedarjs/cedar"
+            name="description"
+            content="CedarJS is a stable, opinionated full-stack framework that integrates React, GraphQL, and Prisma into a cohesive system. The framework for the AI era."
         />
-        <title>Redirecting...</title>
+        <link rel="canonical" href="https://cedarjs.com/" />
+        <link rel="icon" href="assets/cedar-logo.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://cedarjs.com/" />
+        <meta
+            property="og:title"
+            content="CedarJS — Production-ready full-stack framework"
+        />
+        <meta
+            property="og:description"
+            content="The Framework for the AI Era."
+        />
+        <meta
+            property="og:image"
+            content="https://cedarjs.com/img/og-image.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@cedarjs" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="styles.css" />
     </head>
+
     <body>
-        <p>
-            If you are not redirected automatically, follow this
-            <a href="https://github.com/cedarjs/cedar"
-                >link to https://github.com/cedarjs/cedar</a
-            >.
-        </p>
+        <!-- ============================= hero ============================= -->
+        <section class="hero" id="hero">
+            <video
+                class="hero-video"
+                src="assets/hero.mp4"
+                poster="assets/hero-poster.jpg"
+                autoplay
+                loop
+                muted
+                playsinline
+            ></video>
+
+            <div class="hero-inner">
+                <nav class="nav">
+                    <a class="brand" href="https://cedarjs.com/">
+                        <img
+                            class="brand-mark"
+                            src="assets/cedar-logo.png"
+                            alt=""
+                            width="400"
+                            height="400"
+                        />
+                        <span class="brand-name flip">CedarJS</span>
+                    </a>
+
+                    <div class="nav-desktop">
+                        <div class="nav-pill glass">
+                            <a class="nav-link" href="https://cedarjs.com/docs"
+                                >Documentation</a
+                            >
+                            <a
+                                class="nav-link"
+                                href="https://cedarjs.com/docs/tutorial/foreword"
+                                >Tutorial</a
+                            >
+                            <a
+                                class="nav-link"
+                                href="https://github.com/cedarjs/cedar"
+                                >GitHub</a
+                            >
+                            <a
+                                class="nav-link"
+                                href="https://github.com/sponsors/cedarjs"
+                                >Sponsor</a
+                            >
+                        </div>
+
+                        <a
+                            class="nav-cta"
+                            href="https://cedarjs.com/docs/tutorial/foreword"
+                        >
+                            Start the Tutorial
+                        </a>
+                    </div>
+
+                    <button
+                        class="burger glass"
+                        type="button"
+                        id="burger"
+                        aria-label="Toggle menu"
+                        aria-expanded="false"
+                        aria-controls="drawer"
+                    >
+                        <svg
+                            class="icon-menu flip"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <line x1="4" x2="20" y1="6" y2="6" />
+                            <line x1="4" x2="20" y1="12" y2="12" />
+                            <line x1="4" x2="20" y1="18" y2="18" />
+                        </svg>
+                        <svg
+                            class="icon-x"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                    </button>
+                </nav>
+
+                <div class="overlay" id="overlay"></div>
+
+                <aside class="drawer" id="drawer" inert>
+                    <div class="drawer-links">
+                        <a
+                            class="drawer-link"
+                            style="--stagger: 60ms"
+                            href="https://cedarjs.com/docs"
+                            >Documentation</a
+                        >
+                        <a
+                            class="drawer-link"
+                            style="--stagger: 120ms"
+                            href="https://cedarjs.com/docs/tutorial/foreword"
+                            >Tutorial</a
+                        >
+                        <a
+                            class="drawer-link"
+                            style="--stagger: 180ms"
+                            href="https://github.com/cedarjs/cedar"
+                            >GitHub</a
+                        >
+                        <a
+                            class="drawer-link"
+                            style="--stagger: 240ms"
+                            href="https://github.com/sponsors/cedarjs"
+                            >Sponsor</a
+                        >
+                        <a
+                            class="drawer-link"
+                            style="--stagger: 300ms"
+                            href="https://cedarjs.com/discord"
+                            >Discord</a
+                        >
+                    </div>
+
+                    <div class="drawer-footer">
+                        <a
+                            class="drawer-cta cta-gradient"
+                            href="https://cedarjs.com/docs/tutorial/foreword"
+                        >
+                            Start the Tutorial
+                        </a>
+                    </div>
+                </aside>
+
+                <div class="main">
+                    <div class="main-left">
+                        <h1 class="headline flip">
+                            The Framework<br class="lg-break" /> for the AI
+                            Era.
+                        </h1>
+
+                        <p class="subhead flip-70">
+                            CedarJS is a stable, opinionated full-stack framework
+                            that integrates React, GraphQL, and Prisma into a
+                            cohesive system. Don't waste weeks on boilerplate.
+                        </p>
+
+                        <div class="install">
+                            <code class="install-code">
+                                <span class="prompt">$</span>
+                                <span>yarn create cedar-app</span>
+                            </code>
+                            <button
+                                class="install-copy cta-gradient"
+                                type="button"
+                                data-copy="yarn create cedar-app"
+                            >
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cards">
+                        <div class="card card-stats glass">
+                            <div class="version">
+                                <button
+                                    class="version-toggle"
+                                    type="button"
+                                    id="version-toggle"
+                                    aria-expanded="false"
+                                    aria-controls="version-menu"
+                                    aria-label="Switch documentation version"
+                                >
+                                    <span class="stat-number flip">
+                                        <span class="stat-label">Version</span
+                                        >5.0
+                                    </span>
+                                    <!-- stair-stepped triangle, drawn on a
+                                         7x4 pixel grid to match Silkscreen -->
+                                    <svg
+                                        class="version-chevron flip"
+                                        viewBox="0 0 7 4"
+                                        fill="currentColor"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="0" y="0" width="7" height="1" />
+                                        <rect x="1" y="1" width="5" height="1" />
+                                        <rect x="2" y="2" width="3" height="1" />
+                                        <rect x="3" y="3" width="1" height="1" />
+                                    </svg>
+                                </button>
+
+                                <ul
+                                    class="version-menu"
+                                    id="version-menu"
+                                    inert
+                                >
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/canary/introduction"
+                                            >Canary</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/introduction"
+                                            aria-current="true"
+                                            >5.0</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/4.x/introduction"
+                                            >4.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/3.x/introduction"
+                                            >3.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/2.x/introduction"
+                                            >2.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/1.x/introduction"
+                                            >1.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/0.x/introduction"
+                                            >0.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/8.x/introduction"
+                                            >Redwood 8.x</a
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                            <p class="stat-body flip-70">
+                                Built on proven patterns. Auth, recurring jobs,
+                                and mailers are first-class citizens, designed
+                                to work together out of the box.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main>
+            <!-- ==================== trust bar + cedar edge ================= -->
+            <section class="band" id="edge">
+                <div class="wrap">
+                <div class="trust-card">
+                    <p class="trust-note">
+                        Built for the long haul. Sponsored and used in
+                        production by industry leaders.
+                    </p>
+
+                    <ul class="sponsor-row">
+                        <li class="sponsor-item">
+                            <a href="https://twodots.net">
+                                <span class="sponsor-chip">
+                                    <img
+                                        src="assets/sponsor-twodots.png"
+                                        alt="TwoDots logo"
+                                        loading="lazy"
+                                    />
+                                </span>
+                                <span class="sponsor-name">TwoDots</span>
+                            </a>
+                        </li>
+                        <li class="sponsor-item">
+                            <a href="https://aerafarms.com">
+                                <img
+                                    class="sponsor-mark"
+                                    src="assets/sponsor-aerafarms.png"
+                                    alt="Aerafarms logo"
+                                    loading="lazy"
+                                />
+                                <span class="sponsor-name">Aerafarms</span>
+                            </a>
+                        </li>
+                        <li class="sponsor-item">
+                            <a href="https://rhoimpact.com/">
+                                <img
+                                    class="sponsor-mark"
+                                    src="assets/sponsor-rhoimpact.png"
+                                    alt="Rho Impact logo"
+                                    loading="lazy"
+                                />
+                                <span class="sponsor-name">Rho Impact</span>
+                            </a>
+                        </li>
+                        <li class="sponsor-item">
+                            <a href="https://acm.se">
+                                <span class="sponsor-chip">
+                                    <img
+                                        src="assets/sponsor-acm.png"
+                                        alt="ACM logo"
+                                        loading="lazy"
+                                    />
+                                </span>
+                                <span class="sponsor-name">ACM</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                    <h2 class="band-title">The Cedar Edge</h2>
+
+                    <div class="triple">
+                        <article class="tile">
+                            <h3 class="tile-title">Stability over hype</h3>
+                            <p class="tile-body">
+                                Build on proven patterns. CedarJS leverages
+                                React and GraphQL within a predictable,
+                                production-tested architecture that prioritizes
+                                long-term maintainability.
+                            </p>
+                        </article>
+                        <article class="tile">
+                            <h3 class="tile-title">
+                                Integrated infrastructure
+                            </h3>
+                            <p class="tile-body">
+                                Auth, recurring jobs, and mailers are
+                                first-class citizens, core components designed
+                                to work together out of the box.
+                            </p>
+                        </article>
+                        <article class="tile">
+                            <h3 class="tile-title">
+                                Production-ready observability
+                            </h3>
+                            <p class="tile-body">
+                                Scale with confidence. The Cedar CLI includes
+                                dedicated setup commands for OpenTelemetry and
+                                Sentry, so monitoring is ready when you are.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================== cedar way ======================= -->
+            <section class="band" id="cedar-way">
+                <div class="wrap">
+                    <h2 class="band-title">
+                        The Cedar Way: generators that ship real code.
+                    </h2>
+                    <p class="band-lede">
+                        The CLI captures architecture decisions so you never
+                        have to assemble boilerplate by hand. Generate a
+                        service, and Cedar produces resolvers, schemas, and type
+                        safety in one sweep.
+                    </p>
+
+                    <figure class="code-panel code-panel-wide">
+                        <figcaption class="code-tab">CLI</figcaption>
+                        <pre class="code"><span class="c-dim">$</span> yarn cedar generate service post
+<span class="c-ok">✔</span> Created api/src/services/posts/posts.ts
+<span class="c-ok">✔</span> Created api/src/graphql/posts.sdl.ts
+<span class="c-ok">✔</span> Added types to types/graphql.d.ts</pre>
+                    </figure>
+
+                    <div class="code-grid">
+                        <figure class="code-panel">
+                            <figcaption class="code-tab">
+                                posts.service.ts
+                            </figcaption>
+                            <pre class="code"><span class="c-key">import type</span> {
+  QueryResolvers,
+  MutationResolvers,
+  PostRelationResolvers,
+} <span class="c-key">from</span> <span class="c-str">'types/graphql'</span>
+
+<span class="c-key">import</span> { db } <span class="c-key">from</span> <span class="c-str">'src/lib/db'</span>
+
+<span class="c-key">export const</span> <span class="c-fn">posts</span>: <span class="c-type">QueryResolvers</span>[<span class="c-str">'posts'</span>] = () <span class="c-key">=&gt;</span> {
+  <span class="c-key">return</span> db.post.findMany()
+}
+
+<span class="c-key">export const</span> <span class="c-fn">createPost</span>: <span class="c-type">MutationResolvers</span>[<span class="c-str">'createPost'</span>] =
+  ({ input }) <span class="c-key">=&gt;</span> {
+    <span class="c-key">return</span> db.post.create({
+      data: input,
+    })
+  }</pre>
+                        </figure>
+
+                        <figure class="code-panel">
+                            <figcaption class="code-tab">posts.sdl.ts</figcaption>
+                            <pre class="code"><span class="c-key">export const</span> schema = <span class="c-fn">gql</span><span class="c-str">`</span>
+  <span class="c-key">type</span> <span class="c-type">Post</span> {
+    id: <span class="c-type">Int!</span>
+    title: <span class="c-type">String!</span>
+    body: <span class="c-type">String!</span>
+    author: <span class="c-type">User!</span>
+  }
+
+  <span class="c-key">type</span> <span class="c-type">Query</span> {
+    posts: [<span class="c-type">Post!</span>]! <span class="c-dir">@skipAuth</span>
+  }
+
+  <span class="c-key">type</span> <span class="c-type">Mutation</span> {
+    createPost(input: <span class="c-type">CreatePostInput!</span>): <span class="c-type">Post!</span>
+      <span class="c-dir">@requireAuth</span>
+  }
+<span class="c-str">`</span></pre>
+                        </figure>
+                    </div>
+
+                    <p class="band-note band-note-left">
+                        In Cedar, your business logic lives in Services. They
+                        automatically act as your GraphQL resolvers, providing a
+                        clean, typesafe bridge between your database and your UI
+                        without manual wiring.
+                    </p>
+                </div>
+            </section>
+
+            <!-- =========================== final cta ======================= -->
+            <section class="band band-cta" id="get-started">
+                <div class="wrap wrap-center">
+                    <h2 class="band-title">Ship with CedarJS today.</h2>
+                    <p class="band-lede">
+                        Start with the foundation teams trust.
+                    </p>
+
+                    <div class="install install-dark">
+                        <code class="install-code">
+                            <span class="prompt">$</span>
+                            <span>yarn create cedar-app</span>
+                        </code>
+                        <button
+                            class="install-copy cta-gradient"
+                            type="button"
+                            data-copy="yarn create cedar-app"
+                        >
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ============================== footer ========================== -->
+        <footer class="footer">
+            <div class="wrap footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="https://cedarjs.com/">
+                        <img
+                            class="brand-mark"
+                            src="assets/cedar-logo.png"
+                            alt=""
+                            width="400"
+                            height="400"
+                        />
+                        <span class="brand-name">CedarJS</span>
+                    </a>
+                    <p class="footer-tagline">
+                        Production-ready full-stack framework.
+                    </p>
+                </div>
+
+                <nav class="footer-col">
+                    <h3 class="footer-head">Docs</h3>
+                    <a href="https://cedarjs.com/docs">Documentation</a>
+                    <a href="https://cedarjs.com/docs/tutorial/foreword"
+                        >Tutorial</a
+                    >
+                    <a href="https://cedarjs.com/docs/reference">API Reference</a>
+                    <a href="https://cedarjs.com/docs/cli-commands">CLI Docs</a>
+                </nav>
+
+                <nav class="footer-col">
+                    <h3 class="footer-head">Community</h3>
+                    <a href="https://cedarjs.com/discord">Discord</a>
+                    <a href="https://x.com/cedarjs">Twitter/X</a>
+                    <a href="https://github.com/cedarjs/cedar">GitHub</a>
+                    <a href="https://github.com/sponsors/cedarjs">Sponsor</a>
+                </nav>
+
+                <nav class="footer-col">
+                    <h3 class="footer-head">Resources</h3>
+                    <a href="https://cedarjs.com/docs/upgrade-guides/redwood-to-cedar/"
+                        >Migrate from RedwoodJS</a
+                    >
+                    <a href="https://cedarjs.com/docs/security">Security Policy</a>
+                    <a href="https://github.com/cedarjs/cedar/blob/main/LICENSE"
+                        >License</a
+                    >
+                </nav>
+            </div>
+
+            <div class="wrap footer-base">
+                <p>Copyright © 2026 CedarJS.</p>
+            </div>
+        </footer>
+
+        <script>
+            ;(function () {
+                var hero = document.getElementById('hero')
+                var burger = document.getElementById('burger')
+                var overlay = document.getElementById('overlay')
+                var drawer = document.getElementById('drawer')
+                var open = false
+
+                function setMenu(next) {
+                    open = next
+                    hero.classList.toggle('menu-open', open)
+                    burger.setAttribute('aria-expanded', String(open))
+                    document.body.style.overflow = open ? 'hidden' : ''
+
+                    if (open) {
+                        drawer.removeAttribute('inert')
+                        var first = drawer.querySelector('a')
+                        if (first) {
+                            first.focus()
+                        }
+                        return
+                    }
+
+                    // hand focus back before going inert, so it never gets
+                    // stranded on a node that is about to be unfocusable
+                    if (drawer.contains(document.activeElement)) {
+                        burger.focus()
+                    }
+                    drawer.setAttribute('inert', '')
+                }
+
+                burger.addEventListener('click', function () {
+                    setMenu(!open)
+                })
+
+                overlay.addEventListener('click', function () {
+                    setMenu(false)
+                })
+
+                drawer.addEventListener('click', function (event) {
+                    if (event.target.closest('a')) {
+                        setMenu(false)
+                    }
+                })
+
+                // ---- docs version switcher ----
+                var version = document.querySelector('.version')
+                var versionToggle = document.getElementById('version-toggle')
+                var versionMenu = document.getElementById('version-menu')
+                var versionOpen = false
+
+                function setVersion(next) {
+                    versionOpen = next
+                    version.classList.toggle('version-open', versionOpen)
+                    versionToggle.setAttribute(
+                        'aria-expanded',
+                        String(versionOpen)
+                    )
+
+                    if (versionOpen) {
+                        versionMenu.removeAttribute('inert')
+                        return
+                    }
+
+                    if (versionMenu.contains(document.activeElement)) {
+                        versionToggle.focus()
+                    }
+                    versionMenu.setAttribute('inert', '')
+                }
+
+                versionToggle.addEventListener('click', function (event) {
+                    event.stopPropagation()
+                    setVersion(!versionOpen)
+                })
+
+                document.addEventListener('click', function (event) {
+                    if (versionOpen && !version.contains(event.target)) {
+                        setVersion(false)
+                    }
+                })
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key !== 'Escape') {
+                        return
+                    }
+                    if (open) {
+                        setMenu(false)
+                    }
+                    if (versionOpen) {
+                        setVersion(false)
+                    }
+                })
+
+                // every [data-copy] button copies its own value
+                Array.prototype.forEach.call(
+                    document.querySelectorAll('[data-copy]'),
+                    function (btn) {
+                        var timer
+
+                        btn.addEventListener('click', function () {
+                            function done() {
+                                btn.textContent = 'Copied'
+                                clearTimeout(timer)
+                                timer = setTimeout(function () {
+                                    btn.textContent = 'Copy'
+                                }, 2000)
+                            }
+
+                            var text = btn.getAttribute('data-copy')
+
+                            // file:// and older browsers have no async
+                            // clipboard, and writeText can reject on a denied
+                            // permission, so this is also the rejection path
+                            function fallbackCopy() {
+                                var scratch = document.createElement('textarea')
+                                scratch.value = text
+                                document.body.appendChild(scratch)
+                                scratch.select()
+
+                                var copied = false
+                                try {
+                                    copied = document.execCommand('copy')
+                                } catch (err) {
+                                    copied = false
+                                }
+
+                                document.body.removeChild(scratch)
+
+                                // only claim success when something was copied
+                                if (copied) {
+                                    done()
+                                }
+                            }
+
+                            if (navigator.clipboard) {
+                                navigator.clipboard
+                                    .writeText(text)
+                                    .then(done, fallbackCopy)
+                                return
+                            }
+
+                            fallbackCopy()
+                        })
+                    }
+                )
+            })()
+        </script>
     </body>
 </html>
