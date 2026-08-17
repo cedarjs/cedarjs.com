@@ -7,7 +7,7 @@
         <title>CedarJS — Production-ready full-stack framework</title>
         <meta
             name="description"
-            content="CedarJS is a stable, opinionated full-stack framework that integrates React, GraphQL, and Prisma into a cohesive system. Start with a cohesive stack and scale without rewrites."
+            content="CedarJS is a stable, opinionated full-stack framework that integrates React, GraphQL, and Prisma into a cohesive system. The framework for the AI era."
         />
         <link rel="canonical" href="https://cedarjs.com/" />
         <link rel="icon" href="assets/cedar-logo.png" />
@@ -20,7 +20,7 @@
         />
         <meta
             property="og:description"
-            content="Start with a cohesive stack and scale without rewrites."
+            content="The Framework for the AI Era."
         />
         <meta
             property="og:image"
@@ -182,8 +182,8 @@
                 <div class="main">
                     <div class="main-left">
                         <h1 class="headline flip">
-                            Start with a cohesive stack and scale without
-                            rewrites.
+                            The Framework<br class="lg-break" /> for the AI
+                            Era.
                         </h1>
 
                         <p class="subhead flip-70">
@@ -205,41 +205,98 @@
                                 Copy
                             </button>
                         </div>
-
                     </div>
 
                     <div class="cards">
                         <div class="card card-stats glass">
-                            <div class="stat-number flip">
-                                <span class="stat-label">Version</span>5.0
+                            <div class="version">
+                                <button
+                                    class="version-toggle"
+                                    type="button"
+                                    id="version-toggle"
+                                    aria-expanded="false"
+                                    aria-controls="version-menu"
+                                    aria-label="Switch documentation version"
+                                >
+                                    <span class="stat-number flip">
+                                        <span class="stat-label">Version</span
+                                        >5.0
+                                    </span>
+                                    <!-- stair-stepped triangle, drawn on a
+                                         7x4 pixel grid to match Silkscreen -->
+                                    <svg
+                                        class="version-chevron flip"
+                                        viewBox="0 0 7 4"
+                                        fill="currentColor"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="0" y="0" width="7" height="1" />
+                                        <rect x="1" y="1" width="5" height="1" />
+                                        <rect x="2" y="2" width="3" height="1" />
+                                        <rect x="3" y="3" width="1" height="1" />
+                                    </svg>
+                                </button>
+
+                                <ul
+                                    class="version-menu"
+                                    id="version-menu"
+                                    inert
+                                >
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/canary/introduction"
+                                            >Canary</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/introduction"
+                                            aria-current="true"
+                                            >5.0</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/4.x/introduction"
+                                            >4.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/3.x/introduction"
+                                            >3.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/2.x/introduction"
+                                            >2.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/1.x/introduction"
+                                            >1.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/0.x/introduction"
+                                            >0.x</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a
+                                            href="https://cedarjs.com/docs/8.x/introduction"
+                                            >Redwood 8.x</a
+                                        >
+                                    </li>
+                                </ul>
                             </div>
                             <p class="stat-body flip-70">
                                 Built on proven patterns. Auth, recurring jobs,
                                 and mailers are first-class citizens, designed
                                 to work together out of the box.
-                            </p>
-                        </div>
-
-                        <div class="card card-terminal glass">
-                            <div class="card-head">
-                                <img
-                                    class="card-badge"
-                                    src="assets/cedar-logo.png"
-                                    alt=""
-                                    width="400"
-                                    height="400"
-                                />
-                                <span class="card-brand flip">cedar</span>
-                            </div>
-
-                            <pre class="terminal flip-80"><span class="prompt">$</span> yarn cedar generate service post
-<span class="ok">✔</span> api/src/services/posts/posts.ts
-<span class="ok">✔</span> api/src/graphql/posts.sdl.ts
-<span class="ok">✔</span> types/graphql.d.ts</pre>
-
-                            <p class="card-foot flip-60">
-                                Services are your GraphQL resolvers.<br />No
-                                manual wiring.
                             </p>
                         </div>
                     </div>
@@ -248,9 +305,65 @@
         </section>
 
         <main>
-            <!-- =========================== cedar edge ====================== -->
+            <!-- ==================== trust bar + cedar edge ================= -->
             <section class="band" id="edge">
                 <div class="wrap">
+                <div class="trust-card">
+                    <p class="trust-note">
+                        Built for the long haul. Sponsored and used in
+                        production by industry leaders.
+                    </p>
+
+                    <ul class="sponsor-row">
+                        <li class="sponsor-item">
+                            <a href="https://twodots.net">
+                                <span class="sponsor-chip">
+                                    <img
+                                        src="assets/sponsor-twodots.png"
+                                        alt="TwoDots logo"
+                                        loading="lazy"
+                                    />
+                                </span>
+                                <span class="sponsor-name">TwoDots</span>
+                            </a>
+                        </li>
+                        <li class="sponsor-item">
+                            <a href="https://aerafarms.com">
+                                <img
+                                    class="sponsor-mark"
+                                    src="assets/sponsor-aerafarms.png"
+                                    alt="Aerafarms logo"
+                                    loading="lazy"
+                                />
+                                <span class="sponsor-name">Aerafarms</span>
+                            </a>
+                        </li>
+                        <li class="sponsor-item">
+                            <a href="https://rhoimpact.com/">
+                                <img
+                                    class="sponsor-mark"
+                                    src="assets/sponsor-rhoimpact.png"
+                                    alt="Rho Impact logo"
+                                    loading="lazy"
+                                />
+                                <span class="sponsor-name">Rho Impact</span>
+                            </a>
+                        </li>
+                        <li class="sponsor-item">
+                            <a href="https://acm.se">
+                                <span class="sponsor-chip">
+                                    <img
+                                        src="assets/sponsor-acm.png"
+                                        alt="ACM logo"
+                                        loading="lazy"
+                                    />
+                                </span>
+                                <span class="sponsor-name">ACM</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
                     <h2 class="band-title">The Cedar Edge</h2>
 
                     <div class="triple">
@@ -283,67 +396,6 @@
                                 Sentry, so monitoring is ready when you are.
                             </p>
                         </article>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ============================ sponsors ======================= -->
-            <section class="band band-tight" id="sponsors">
-                <div class="wrap">
-                    <div class="trust-card">
-                        <p class="trust-note">
-                            Built for the long haul. Sponsored and used in
-                            production by industry leaders.
-                        </p>
-
-                        <ul class="sponsor-row">
-                            <li class="sponsor-item">
-                                <a href="https://twodots.net">
-                                    <span class="sponsor-chip">
-                                        <img
-                                            src="assets/sponsor-twodots.png"
-                                            alt="TwoDots logo"
-                                            loading="lazy"
-                                        />
-                                    </span>
-                                    <span class="sponsor-name">TwoDots</span>
-                                </a>
-                            </li>
-                            <li class="sponsor-item">
-                                <a href="https://aerafarms.com">
-                                    <img
-                                        class="sponsor-mark"
-                                        src="assets/sponsor-aerafarms.png"
-                                        alt="Aerafarms logo"
-                                        loading="lazy"
-                                    />
-                                    <span class="sponsor-name">Aerafarms</span>
-                                </a>
-                            </li>
-                            <li class="sponsor-item">
-                                <a href="https://rhoimpact.com/">
-                                    <img
-                                        class="sponsor-mark"
-                                        src="assets/sponsor-rhoimpact.png"
-                                        alt="Rho Impact logo"
-                                        loading="lazy"
-                                    />
-                                    <span class="sponsor-name">Rho Impact</span>
-                                </a>
-                            </li>
-                            <li class="sponsor-item">
-                                <a href="https://acm.se">
-                                    <span class="sponsor-chip">
-                                        <img
-                                            src="assets/sponsor-acm.png"
-                                            alt="ACM logo"
-                                            loading="lazy"
-                                        />
-                                    </span>
-                                    <span class="sponsor-name">ACM</span>
-                                </a>
-                            </li>
-                        </ul>
                     </div>
                 </div>
             </section>
@@ -549,9 +601,51 @@
                     }
                 })
 
+                // ---- docs version switcher ----
+                var version = document.querySelector('.version')
+                var versionToggle = document.getElementById('version-toggle')
+                var versionMenu = document.getElementById('version-menu')
+                var versionOpen = false
+
+                function setVersion(next) {
+                    versionOpen = next
+                    version.classList.toggle('version-open', versionOpen)
+                    versionToggle.setAttribute(
+                        'aria-expanded',
+                        String(versionOpen)
+                    )
+
+                    if (versionOpen) {
+                        versionMenu.removeAttribute('inert')
+                        return
+                    }
+
+                    if (versionMenu.contains(document.activeElement)) {
+                        versionToggle.focus()
+                    }
+                    versionMenu.setAttribute('inert', '')
+                }
+
+                versionToggle.addEventListener('click', function (event) {
+                    event.stopPropagation()
+                    setVersion(!versionOpen)
+                })
+
+                document.addEventListener('click', function (event) {
+                    if (versionOpen && !version.contains(event.target)) {
+                        setVersion(false)
+                    }
+                })
+
                 document.addEventListener('keydown', function (event) {
-                    if (event.key === 'Escape' && open) {
+                    if (event.key !== 'Escape') {
+                        return
+                    }
+                    if (open) {
                         setMenu(false)
+                    }
+                    if (versionOpen) {
+                        setVersion(false)
                     }
                 })
 
